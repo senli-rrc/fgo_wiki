@@ -1,5 +1,20 @@
 <h1>Servants</h1>
 
+<% if params[:query].present? || params[:trait].present? %>
+  <div class="alert alert-info mb-4">
+    <% if params[:query].present? && params[:trait].present? %>
+      <% trait_obj = Trait.find(params[:trait]) %>
+      Showing results for "<%= params[:query] %>" with trait "<%= trait_obj.name.humanize %>"
+    <% elsif params[:query].present? %>
+      Showing results for "<%= params[:query] %>"
+    <% else %>
+      <% trait_obj = Trait.find(params[:trait]) %>
+      Showing servants with trait "<%= trait_obj.name.humanize %>"
+    <% end %>
+    <%= link_to 'Clear search', servants_path, class: 'btn btn-sm btn-outline-secondary float-end' %>
+  </div>
+<% end %>
+
 <div class="row">
   <% @servants.each do |servant| %>
     <div class="col-md-3 mb-4">

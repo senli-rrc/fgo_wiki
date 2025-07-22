@@ -27,7 +27,13 @@ Rails.application.routes.draw do
 
   root "servants#index"
 
-  resources :servants, only: [ :index, :show ]
+    resources :servants, only: [ :index, :show ] do
+      collection do
+        get "search"
+      end
+    end
+
+  # resources :servants, only: [ :index, :show ]
   resources :classes, only: [ :index, :show ]
   resources :rarities, only: [ :index, :show ]
   resources :traits, only: [ :index, :show ]

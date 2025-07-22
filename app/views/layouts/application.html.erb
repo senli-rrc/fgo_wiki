@@ -45,6 +45,16 @@
           <%= link_to 'Traits', traits_path, class: 'nav-link' %>
         </li>
       </ul>
+      <!-- Search Form -->
+      <%= form_with url: search_servants_path, method: :get, local: true, class: "d-flex" do |form| %>
+        <%= form.text_field :query, placeholder: "Search servants...", class: "form-control me-2", aria: { label: "Search" } %>
+
+        <%= form.select :trait, options_for_select([
+          ['All Traits', '']
+        ] + Trait.order(:name).pluck(:name, :id).map { |name, id| [name.humanize, id] }, selected: params[:trait]), {}, { class: "form-select me-2" } %>
+
+        <%= form.submit "Search", class: "btn btn-outline-light" %>
+      <% end %>
       <ul class="navbar-nav">
         <% if user_signed_in? %>
           <% if current_user.admin? %>
