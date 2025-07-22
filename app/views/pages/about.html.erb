@@ -1,2 +1,70 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<div class="container">
+  <h1 class="my-4">About FGO Servant Wiki</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Data Sources</h2>
+      <p class="card-text">
+        This application uses data from two primary JSON sources:
+      </p>
+      <ul>
+        <li><strong>basic_servant.json</strong> - Contains detailed information about each servant including:
+          <ul>
+            <li>Basic information (ID, name, original name)</li>
+            <li>Class and attribute</li>
+            <li>Rarity (1-5 stars)</li>
+            <li>Stats (ATK, HP)</li>
+            <li>Traits and characteristics</li>
+            <li>Costume information</li>
+          </ul>
+        </li>
+        <li><strong>nice_trait.json</strong> - Contains the complete list of traits that can be assigned to servants with their IDs and names</li>
+      </ul>
+      <p>
+        The data is imported from these JSON files during the seeding process and stored in a PostgreSQL database.
+      </p>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Database Schema</h2>
+      <p class="card-text">The database consists of the following tables and relationships:</p>
+
+      <div class="text-center mb-4">
+        <%= image_tag "erd.png", alt: "Database ERD Diagram", class: "img-fluid" %>
+        <p class="text-muted">Entity Relationship Diagram of the database</p>
+      </div>
+
+      <h3>Tables</h3>
+      <ul>
+        <li><strong>servants</strong> - Main table containing servant information</li>
+        <li><strong>classes</strong> - Servant class types (Saber, Lancer, etc.)</li>
+        <li><strong>rarities</strong> - Star ratings (1-5 stars)</li>
+        <li><strong>traits</strong> - All possible servant traits</li>
+        <li><strong>servant_traits</strong> - Join table for many-to-many relationship between servants and traits</li>
+        <li><strong>users</strong> - User accounts for admin functionality</li>
+      </ul>
+
+      <h3>Relationships</h3>
+      <ul>
+        <li>Each <strong>Servant</strong> belongs to one <strong>Class</strong></li>
+        <li>Each <strong>Servant</strong> belongs to one <strong>Rarity</strong></li>
+        <li>Each <strong>Servant</strong> can have many <strong>Traits</strong> through the <strong>servant_traits</strong> join table</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">Project Features</h2>
+      <ul>
+        <li>Browse all servants with pagination</li>
+        <li>View detailed information for each servant</li>
+        <li>Filter servants by class, rarity, or traits</li>
+        <li>Search functionality by name and rarity</li>
+        <li>Admin interface for managing data</li>
+      </ul>
+    </div>
+  </div>
+</div>
