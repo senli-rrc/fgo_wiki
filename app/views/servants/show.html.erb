@@ -7,18 +7,13 @@
   </div>
   <div class="col-md-8">
     <p><strong>Collection No.:</strong> <%= @servant.collection_no %></p>
-    <p><strong>Class:</strong> <%= @servant.servant_class.name %></p>
-    <p><strong>Rarity:</strong> <%= '★' * @servant.rarity %></p>
-    <p><strong>Attribute:</strong> <%= @servant.attribute %></p>
+    <p><strong>Class:</strong> <%= link_to @servant.servant_class.name, class_path(@servant.servant_class) %></p>
+    <p><strong>Rarity:</strong> <%= link_to @servant.servant_rarity.stars == 0 ? '0 ☆' : '★' * @servant.servant_rarity.stars, rarity_path(@servant.servant_rarity) %></p>
     <p><strong>Max ATK:</strong> <%= @servant.atk_max %></p>
     <p><strong>Max HP:</strong> <%= @servant.hp_max %></p>
-
-    <h3>Traits</h3>
-    <ul>
-      <% @servant.traits.each do |trait| %>
-        <li><%= link_to trait.name, trait_path(trait) %></li>
-      <% end %>
-    </ul>
+    <p><strong>Traits:</strong><% @servant.traits.each do |trait| %>
+        <%= link_to trait.name, trait_path(trait) %>
+      <% end %></p>
   </div>
 </div>
 

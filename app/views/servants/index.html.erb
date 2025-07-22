@@ -9,7 +9,7 @@
           <h5 class="card-title">No. <%= servant.collection_no %>: <%= servant.name %></h5>
           <p class="card-text">
             Class: <%= servant.servant_class.name %><br>
-            Rarity: <%= '★' * servant.rarity %>
+            Rarity: <%= servant.servant_rarity.stars == 0 ? '0 ☆' : '★' * servant.servant_rarity.stars %>
           </p>
           <%= link_to 'View Details', servant_path(servant), class: 'btn btn-primary' %>
         </div>
