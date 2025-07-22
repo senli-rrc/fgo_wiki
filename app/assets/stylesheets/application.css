@@ -8,3 +8,17 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+/* Adjust search form width on larger screens */
+/* @media (min-width: 992px) {
+  .navbar .d-flex {
+    width: 40%;
+  }
+
+  .navbar .d-flex .form-control {
+    width: 50% !important;
+  }
+
+  .navbar .d-flex .form-select {
+    width: 30% !important;
+  }
+} */
