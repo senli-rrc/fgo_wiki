@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
+  get "traits/index"
+  get "traits/show"
+  get "rarities/index"
+  get "rarities/show"
+  get "classes/index"
+  get "classes/show"
+  get "servants/index"
+  get "servants/show"
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   devise_for :users
