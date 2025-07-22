@@ -1,0 +1,2 @@
+class ServantClass < ApplicationRecord
+end

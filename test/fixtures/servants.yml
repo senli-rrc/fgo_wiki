@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  original_name: MyString
+  servant_type: MyString
+  flag: MyString
+  collection_no: 1
+  class_id: 1
+  rarity: 1
+  atk_max: 1
+  hp_max: 1
+  face_url: MyString
+
+two:
+  name: MyString
+  original_name: MyString
+  servant_type: MyString
+  flag: MyString
+  collection_no: 1
+  class_id: 1
+  rarity: 1
+  atk_max: 1
+  hp_max: 1
+  face_url: MyString

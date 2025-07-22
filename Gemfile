@@ -1,4 +1,12 @@
 source "https://rubygems.org"
+# For authentication
+gem "devise"
+# For admin interface
+gem "activeadmin"
+# For JSON parsing
+gem "oj"
+# For pagination
+gem "kaminari"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2"
