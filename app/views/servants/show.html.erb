@@ -1,2 +1,25 @@
-<h1>Servants#show</h1>
-<p>Find me in app/views/servants/show.html.erb</p>
+<h1><%= @servant.name %></h1>
+<h2><%= @servant.original_name %></h2>
+
+<div class="row">
+  <div class="col-md-4">
+    <%= image_tag @servant.face_url, class: 'img-fluid', alt: @servant.name if @servant.face_url.present? %>
+  </div>
+  <div class="col-md-8">
+    <p><strong>Collection No.:</strong> <%= @servant.collection_no %></p>
+    <p><strong>Class:</strong> <%= @servant.servant_class.name %></p>
+    <p><strong>Rarity:</strong> <%= '★' * @servant.rarity %></p>
+    <p><strong>Attribute:</strong> <%= @servant.attribute %></p>
+    <p><strong>Max ATK:</strong> <%= @servant.atk_max %></p>
+    <p><strong>Max HP:</strong> <%= @servant.hp_max %></p>
+
+    <h3>Traits</h3>
+    <ul>
+      <% @servant.traits.each do |trait| %>
+        <li><%= link_to trait.name, trait_path(trait) %></li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+
+<%= link_to 'Back to All Servants', servants_path, class: 'btn btn-secondary' %>

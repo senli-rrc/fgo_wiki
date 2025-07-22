@@ -1,2 +1,24 @@
-<h1>Traits#show</h1>
-<p>Find me in app/views/traits/show.html.erb</p>
+<h1><%= @trait.name %></h1>
+
+<p>Servants with this trait: <%= @servants.total_count %></p>
+
+<div class="row">
+  <% @servants.each do |servant| %>
+    <div class="col-md-3 mb-4">
+      <div class="card">
+        <%= image_tag servant.face_url, class: 'card-img-top', alt: servant.name if servant.face_url.present? %>
+        <div class="card-body">
+          <h5 class="card-title"><%= servant.name %></h5>
+          <p class="card-text">
+            Class: <%= servant.servant_class.name %><br>
+            Rarity: <%= '★' * servant.rarity %>
+          </p>
+          <%= link_to 'View Details', servant_path(servant), class: 'btn btn-primary' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= paginate @servants %>
+<%= link_to 'Back to All Traits', traits_path, class: 'btn btn-secondary' %>
